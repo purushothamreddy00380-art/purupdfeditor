@@ -1,0 +1,343 @@
+/* ==================================
+   PAPERLY PDF EDITOR - STYLE
+================================== */
+
+:root {
+  --bg: #f1f3f9;
+  --panel: #ffffff;
+  --text: #202438;
+  --muted: #737b90;
+  --border: #e0e3ed;
+  --accent: #5949df;
+  --accent-soft: #eeebff;
+  --danger: #d83e50;
+  --workspace: #e9ecf4;
+}
+
+body.dark-theme {
+  --bg: #151722;
+  --panel: #202331;
+  --text: #f1f2f8;
+  --muted: #a4abc0;
+  --border: #363b4d;
+  --accent: #9588ff;
+  --accent-soft: #34304e;
+  --danger: #ff7887;
+  --workspace: #191c29;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.primary:hover {
+  background: #4032bd;
+  color: white;
+}
+
+.topbar {
+  height: 66px;
+  padding: 0 22px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.app {
+  display: flex;
+  min-height: calc(100vh - 66px);
+}
+
+.sidebar {
+  width: 265px;
+  flex-shrink: 0;
+  padding: 20px 16px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow-y: auto;
+}
+
+.sidebar h3 {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.sidebar label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: -6px;
+}
+
+.sidebar select,
+.sidebar input[type="number"] {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sidebar input[type="color"] {
+  width: 100%;
+  height: 37px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.tool {
+  width: 100%;
+  text-align: left;
+}
+
+.tool.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.sidebar hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 7px 0;
+}
+
+.format-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.format-buttons button {
+  width: 43px;
+  font-size: 17px;
+}
+
+.format-buttons button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.danger:hover {
+  background: color-mix(in srgb, var(--danger) 10%, var(--panel));
+}
+
+.hint {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+#pageInfo {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  background: var(--workspace);
+  overflow: auto;
+}
+
+#emptyState {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.empty-icon {
+  font-size: 65px;
+}
+
+#emptyState p {
+  color: var(--muted);
+}
+
+#editorArea {
+  width: 100%;
+}
+
+.page-heading {
+  max-width: 950px;
+  margin: 0 auto 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#statusText {
+  color: var(--accent);
+}
+
+#pdfStage {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 5px 25px #0002;
+  line-height: 0;
+}
+
+#pdfCanvas {
+  display: block;
+  max-width: 100%;
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  opacity: 1;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.textLayer span {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0 0;
+  cursor: text;
+}
+
+.textLayer span::selection {
+  background: rgba(70, 125, 255, 0.45);
+}
+
+#overlayLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  line-height: normal;
+}
+
+.added-text {
+  position: absolute;
+  min-width: 20px;
+  min-height: 20px;
+  white-space: pre;
+  padding: 2px;
+  pointer-events: auto;
+  cursor: move;
+  border: 1px dashed transparent;
+}
+
+.added-text.selected {
+  border-color: var(--accent);
+  background: rgba(89, 73, 223, 0.12);
+}
+
+.cover-box {
+  position: absolute;
+  background: white;
+  border: 1px dashed #5949df;
+  pointer-events: none;
+}
+
+@media (max-width: 750px) {
+  .topbar {
+    padding: 0 10px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-height: 480px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .workspace {
+    padding: 15px 8px;
+  }
+
+  .top-actions button {
+    padding: 8px;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperly - PDF Editor</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">📄 Paperly</div>
+
+  <div class="top-actions">
+    <button id="themeBtn">🌙 Dark Mode</button>
+    <button id="uploadBtn">Open PDF</button>
+    <button id="downloadBtn" class="primary" disabled>Download PDF</button>
+  </div>
+
+  <input type="file" id="pdfInput" accept=".pdf,application/pdf" hidden>
+</header>
+
+<main class="app">
+
+  <aside class="sidebar">
+
+    <h3>Editing Tools</h3>
+
+    <button id="selectTool" class="tool active">↖ Select Text</button>
+    <button id="addTextTool" class="tool">T Add Text</button>
+    <button id="moveTextTool" class="tool">✥ Move Text</button>
+    <button id="coverTool" class="tool">▰ Cover Text</button>
+
+    <hr>
+
+    <h3>Text Editing</h3>
+
+    <label for="fontFamily">Font Family</label>
+    <select id="fontFamily">
+      <option value="Arial">Arial</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Courier New">Courier New</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Verdana">Verdana</option>
+    </select>
+
+    <label for="fontSize">Font Size</label>
+    <input type="number" id="fontSize" value="18" min="6" max="120">
+
+    <label for="textColor">Text Color</label>
+    <input type="color" id="textColor" value="#000000">
+
+    <div class="format-buttons">
+      <button id="boldBtn"><b>B</b></button>
+      <button id="italicBtn"><i>I</i></button>
+    </div>
+
+    <button id="applyStyleBtn">Apply Formatting</button>
+
+    <hr>
+
+    <h3>Selection Actions</h3>
+
+    <button id="copyTextBtn">Copy Selected Text</button>
+    <button id="deleteTextBtn" class="danger">Delete Selected Text</button>
+    <button id="moveSelectionBtn">Move Selected Text</button>
+
+    <p class="hint">
+      Double-click a word to select it.
+      Drag across text to select a line or paragraph.
+    </p>
+
+    <hr>
+
+    <h3>Page Controls</h3>
+
+    <button id="prevPageBtn">← Previous Page</button>
+    <span id="pageInfo">Page 0 / 0</span>
+    <button id="nextPageBtn">Next Page →</button>
+    <button id="rotateBtn">↻ Rotate Page</button>
+    <button id="deletePageBtn" class="danger">Delete Page</button>
+
+  </aside>
+
+  <section class="workspace">
+
+    <div id="emptyState">
+      <div class="empty-icon">📄</div>
+      <h2>Welcome to Paperly</h2>
+      <p>Open a PDF to start editing your document.</p>
+      <button id="emptyUploadBtn" class="primary">Choose PDF</button>
+    </div>
+
+    <div id="editorArea" hidden>
+
+      <div class="page-heading">
+        <span id="documentName">Document.pdf</span>
+        <span id="statusText">Ready</span>
+      </div>
+
+      <div id="pdfStage">
+        <canvas id="pdfCanvas"></canvas>
+        <div id="textLayer" class="textLayer"></div>
+        <div id="overlayLayer"></div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
